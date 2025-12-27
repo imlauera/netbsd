@@ -1,0 +1,64 @@
+export PKG_PATH=https://cdn.NetBSD.org/pub/pkgsrc/packages/NetBSD/10.1/x86_64/
+pkg_add pkgin not found
+PKG_PATH=https://cdn.NetBSD.org/pub/pkgsrc/packages/NetBSD/amd64/10.1/All
+PKG_PATH="https://cdn.NetBSD.org/pub/pkgsrc/packages/$(uname -s)/$(uname -m)/$(uname -r | cut -f '1 2' -d.)/All"
+pkg_add pkgin not found # pkgin es frontend para las herramientas pkg_*
+su
+pkg_add w3m tmux newsraft pkgin
+pkg install dwm dmenu mpv yt-dlp
+
+Segui mi instalacion de archlinux o de gentoo (los nombre de los programas).
+
+Otter-browser esta disponible en pkgsrc pero no esta en pkgin porque pkgin solo tiene binarios, pkgsrc tenes que compilarlo.
+
+# No hace falta, si usas PKG_PATH.
+ls /usr/pkgsrc: No such file or directory
+su
+cd /usr; ftp https://cdn.NetBSD.org/pub/pkgsrc/current/pkgsrc.tar.gz
+tar xvf pkgsrc.tar.gz
+cd /usr/pkgsrc/net/netbssd
+make install clean
+/usr/pkg/sbin/netbssd -h
+pkg_info | grep netbssd
+ls /usr/pkgsrc/net | grep bsd
+
+
+Para solucionar flickering en mi intel celeron con igpu integrada.
+
+Section "Device"
+	Identifier "Intel Graphics"
+	Driver "modesetting"
+	Option "AccelMethod" "none"
+EndSection
+
+doas sin contraseña tenes que agregar alias sudo="doas" en el .shrc
+
+/usr/pkg/etc/doas.conf
+
+permit persist :wheel
+permit nopass esotericwarfare
+
+XTerm*locale: true
+XTerm*utf8: 1
+xterm*background:black
+xterm*foreground:white
+xterm*faceName:Monospace
+xterm*faceSize:15
+
+
+# al pedo
+groupadd video
+sudo usermod -G video,wheel <your_username>
+
+su 
+X -configure
+mv /root/xorg.conf.new /etc/X11/xorg.conf
+
+Tenia xterm asi que hice esto primero cree un system link pero no funciono, asi que cree archivo bash
+
+sudo /usr/bin/pkg/vim /usr/pkg/bin/st
+
+#!/bin/sh
+xterm
+
+xD sino no me tomaba la configuracion del .Xdefaults .Xresources
